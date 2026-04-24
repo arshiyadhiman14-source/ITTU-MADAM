@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Ittuu</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display&family=Poppins:wght@300&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #1a1a1a, #2b0f0f);
+    color: #ffffff;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+/* Slides */
+.slide {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+/* Hide slide */
+.hidden {
+    display: none;
+}
+
+/* ❤️ Hearts */
+.hearts {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    top: 0;
+    left: 0;
+}
+
+.heart {
+    position: absolute;
+    bottom: -20px;
+    width: 15px;
+    height: 15px;
+    background: #ff4d6d;
+    transform: rotate(45deg);
+    animation: floatUp 6s linear infinite;
+}
+
+.heart::before,
+.heart::after {
+    content: '';
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    background: #ff4d6d;
+    border-radius: 50%;
+}
+
+.heart::before { top: -7px; }
+.heart::after { left: -7px; }
+
+@keyframes floatUp {
+    0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+    100% { transform: translateY(-100vh) rotate(45deg); opacity: 0; }
+}
+
+/* 💌 Card */
+.card {
+    z-index: 1;
+    background: rgba(0, 0, 0, 0.75);
+    padding: 30px;
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    text-align: center;
+    max-width: 700px;
+    width: 100%;
+    box-shadow: 0 0 40px rgba(0,0,0,0.6);
+}
+
+/* Image */
+img {
+    width: 100%;
+    max-width: 300px;
+    border-radius: 15px;
+    margin-top: 15px;
+}
+
+/* Text */
+h1 {
+    font-family: 'Playfair Display', serif;
+    color: #ff9aa2;
+    text-shadow: 0 0 10px rgba(255, 120, 140, 0.6);
+}
+
+#text {
+    margin-top: 20px;
+    line-height: 1.8;
+    min-height: 200px;
+    color: #f1f1f1;
+    text-shadow: 0 0 8px rgba(255,255,255,0.3);
+}
+
+p {
+    color: #e0e0e0;
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    padding: 10px 22px;
+    border: none;
+    border-radius: 25px;
+    background: linear-gradient(45deg, #ff4d6d, #ff758f);
+    color: white;
+    cursor: pointer;
+    font-size: 1em;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<div class="hearts" id="hearts"></div>
+
+<!-- Slide 1 -->
+<div class="slide" id="slide1">
+    <div class="card">
+        <h1>For Ittuu ❤️</h1>
+        <p>There’s something I want you to see…</p>
+        <img src="photo.jpg" alt="memory">
+        <br>
+        <button onclick="nextSlide()">Open</button>
+    </div>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide hidden" id="slide2">
+    <div class="card">
+        <h1>Something I Need to Tell You</h1>
+        <div id="text"></div>
+    </div>
+</div>
+
+<script>
+// ❤️ Hearts generator
+function createHearts() {
+    const container = document.getElementById("hearts");
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+        heart.className = "heart";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+        heart.style.opacity = Math.random();
+        container.appendChild(heart);
+    }
+}
+createHearts();
+
+// Slide switch
+function nextSlide() {
+    document.getElementById("slide1").classList.add("hidden");
+    document.getElementById("slide2").classList.remove("hidden");
+    typeEffect();
+}
+
+// Typing message
+const message = [
+"I didn’t know how to say this…",
+"So I’m writing it instead.",
+"",
+"Lately, something feels different.",
+"And I’ve been trying to ignore it.",
+"",
+"But I can’t anymore…",
+"I feel distant sometimes.",
+"And a little insecure.",
+"",
+"Not because I don’t care—",
+"But because I care too much.",
+"",
+"I miss the spark we had.",
+"The way everything felt effortless.",
+"",
+"I don’t want us to fade.",
+"I want us to feel like *us* again.",
+"",
+"I’m not blaming you.",
+"I just want you to understand me.",
+"",
+"If you feel it too…",
+"maybe we can fix it together.",
+"",
+"And if you don’t…",
+"I still needed you to know this.",
+"",
+"— Yours ❤️"
+];
+
+let i = 0, j = 0;
+
+function typeEffect() {
+    if (i < message.length) {
+        if (j < message[i].length) {
+            document.getElementById("text").innerHTML += message[i].charAt(j);
+            j++;
+            setTimeout(typeEffect, 35);
+        } else {
+            document.getElementById("text").innerHTML += "<br>";
+            i++;
+            j = 0;
+            setTimeout(typeEffect, 500);
+        }
+    }
+}
+</script>
+
+</body>
+</html>
